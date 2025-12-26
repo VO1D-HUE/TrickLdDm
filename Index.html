@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LdTrick</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-animation" id="bgContainer"></div>
+
+    <div id="toast-container" class="toast-hidden">
+        injetado com sucesso
+    </div>
+
+    <div class="glow-container">
+        <div class="card">
+            <h1 class="title">LdTrick</h1>
+            
+            <div class="content-box">
+                <div class="option">
+                    <span>Ativar Aimbot Auxilio</span>
+                    <label class="custom-checkbox">
+                        <input type="checkbox">
+                        <span class="checkmark"></span>
+                    </label>
+                </div>
+                <div class="option">
+                    <span>NoRecoil Auxilio</span>
+                    <label class="custom-checkbox">
+                        <input type="checkbox">
+                        <span class="checkmark"></span>
+                    </label>
+                </div>
+                <div class="option">
+                    <span>Aumentar Precisão</span>
+                    <label class="custom-checkbox">
+                        <input type="checkbox">
+                        <span class="checkmark"></span>
+                    </label>
+                </div>
+                <div class="option">
+                    <span>Aimfov</span>
+                    <label class="custom-checkbox">
+                        <input type="checkbox">
+                        <span class="checkmark"></span>
+                    </label>
+                </div>
+
+                <div class="slider-container">
+                    <div class="slider-value" id="rangeValue">[ 0 ]</div>
+                    <input type="range" min="0" max="100" value="0" class="slider" id="myRange">
+                </div>
+
+                <div class="select-container">
+                    <select>
+                        <option>Cabeca</option>
+                        <option>Pescoço</option>
+                        <option>Peito</option>
+                    </select>
+                </div>
+
+                <button class="inject-btn" id="injectBtn">INJETAR</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const injectBtn = document.getElementById('injectBtn');
+        const toast = document.getElementById('toast-container');
+        const slider = document.getElementById("myRange");
+        const output = document.getElementById("rangeValue");
+        const bgContainer = document.getElementById('bgContainer');
+
+        // 1. Show Toast Logic
+        injectBtn.addEventListener('click', () => {
+            toast.className = "toast-visible";
+            setTimeout(() => {
+                toast.className = "toast-hidden";
+            }, 3000);
+        });
+
+        // 2. Slider Value Update
+        slider.oninput = function() {
+            output.innerHTML = `[ ${this.value} ]`;
+        }
+
+        // 3. Falling "l" Animation Logic
+        function createFallingL() {
+            const l = document.createElement('div');
+            l.innerText = 'l';
+            l.className = 'falling-l';
+            
+            // Random horizontal position
+            l.style.left = Math.random() * 100 + 'vw';
+            
+            // Random fall duration (speed)
+            const duration = Math.random() * 1 + 0.5; // Faster: 0.5s to 1.5s
+            l.style.animationDuration = duration + 's';
+            
+            // Random opacity for depth
+            l.style.opacity = Math.random() * 0.5;
+
+            bgContainer.appendChild(l);
+
+            // Remove element after it falls to save memory
+            setTimeout(() => {
+                l.remove();
+            }, duration * 1000);
+        }
+
+        // Create a new "l" every 50ms
+        setInterval(createFallingL, 50);
+    </script>
+</body>
+</html>
